@@ -5,6 +5,12 @@
 Her 3×3 kutuyu çözdükçe bir çini açılır; bulmaca bitince dokuz karodan tam bir pano çıkar.
 C# ve [Avalonia](https://avaloniaui.net) ile yazılmış masaüstü oyunu; macOS, Windows ve Linux'ta derlenir.
 
+![Bitmiş pano](docs/ekran/bitmis-pano.png)
+
+| Menü | Oyun ortası | Koyu tema |
+|---|---|---|
+| ![Menü](docs/ekran/menu.png) | ![Oyun ortası](docs/ekran/oyun.png) | ![Koyu tema](docs/ekran/koyu-tema.png) |
+
 ## Çalıştırma
 ```bash
 dotnet run --project CiniSudoku

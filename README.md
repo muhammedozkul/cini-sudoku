@@ -5,6 +5,12 @@
 A sudoku game inspired by Kütahya tiles ("çini"). Each 3×3 box you solve reveals a tile; finish the puzzle and the nine tiles form a complete panel.
 Desktop game written in C# with [Avalonia](https://avaloniaui.net). The game interface is in Turkish.
 
+![A finished panel](docs/ekran/bitmis-pano.png)
+
+| Menu | Mid-game | Dark theme |
+|---|---|---|
+| ![Menu](docs/ekran/menu.png) | ![Mid-game](docs/ekran/oyun.png) | ![Dark theme](docs/ekran/koyu-tema.png) |
+
 ## Run
 Requires the .NET 10 SDK.
 ```bash
