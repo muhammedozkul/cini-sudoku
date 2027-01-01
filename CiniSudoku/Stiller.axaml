@@ -1,0 +1,185 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!--
+    Tasarım dili: Kütahya çini atölyesi.
+    Duvar kobalt, kartlar sır beyazı; firuze senin sayıların, mercan eylem ve uyarı.
+  -->
+  <Styles.Resources>
+    <ResourceDictionary>
+      <FontFamily x:Key="Baslik">avares://CiniSudoku/Varliklar/Yazi#Philosopher</FontFamily>
+      <FontFamily x:Key="Govde">avares://CiniSudoku/Varliklar/Yazi#Alegreya Sans</FontFamily>
+
+      <StreamGeometry x:Key="SimgeGeri">M9,14 L4,9 L9,4 M4,9 H14 A6,6 0 0 1 14,21 H10</StreamGeometry>
+      <StreamGeometry x:Key="SimgeYinele">M15,14 L20,9 L15,4 M20,9 H10 A6,6 0 0 0 10,21 H14</StreamGeometry>
+      <StreamGeometry x:Key="SimgeKalem">M4,20 L5,15.5 L16,4.5 A2.1,2.1 0 0 1 19.5,8 L8.5,19 Z M14,6.5 L17.5,10</StreamGeometry>
+      <StreamGeometry x:Key="SimgeSilgi">M9,20 L3.5,14.5 L13.5,4.5 L20,11 L11,20 Z M8.5,9.5 L15,16 M9,20 H20</StreamGeometry>
+      <StreamGeometry x:Key="SimgeLamba">M9,17 C9,14.5 6,13.5 6,9.5 A6,6 0 0 1 18,9.5 C18,13.5 15,14.5 15,17 Z M9.5,20.5 H14.5</StreamGeometry>
+      <StreamGeometry x:Key="SimgeNotlar">M4,4 H20 V20 H4 Z M8,8 H8.5 M12,8 H12.5 M16,8 H16.5 M8,12 H8.5 M12,12 H12.5 M16,12 H16.5 M8,16 H8.5 M12,16 H12.5</StreamGeometry>
+      <StreamGeometry x:Key="SimgeDurdur">M8,5 V19 M16,5 V19</StreamGeometry>
+      <StreamGeometry x:Key="SimgeOynat">M7,4.5 L19,12 L7,19.5 Z</StreamGeometry>
+      <StreamGeometry x:Key="SimgeEv">M4,11 L12,4 L20,11 M6,9.5 V20 H18 V9.5</StreamGeometry>
+
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="DuvarZemin" Color="#1A45A0" />
+          <SolidColorBrush x:Key="DuvarCizgi" Color="#2C5ABA" />
+          <SolidColorBrush x:Key="DuvarYazi" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="DuvarSoluk" Color="#D3E1FA" />
+          <SolidColorBrush x:Key="Yuzey" Color="#FBFDFD" />
+          <SolidColorBrush x:Key="YuzeyAlt" Color="#E2EDF4" />
+          <SolidColorBrush x:Key="YuzeyAltUstu" Color="#CFE1EC" />
+          <SolidColorBrush x:Key="Yazi" Color="#14265C" />
+          <SolidColorBrush x:Key="YaziSoluk" Color="#4A5C86" />
+          <SolidColorBrush x:Key="Vurgu" Color="#C83A24" />
+          <SolidColorBrush x:Key="VurguUstu" Color="#AE2E1A" />
+          <SolidColorBrush x:Key="VurguYazi" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="Firuze" Color="#0A7378" />
+          <SolidColorBrush x:Key="FiruzeYazi" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="Pasif" Color="#92A3BF" />
+          <SolidColorBrush x:Key="Perde" Color="#B30E2359" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+          <SolidColorBrush x:Key="DuvarZemin" Color="#0A1430" />
+          <SolidColorBrush x:Key="DuvarCizgi" Color="#162550" />
+          <SolidColorBrush x:Key="DuvarYazi" Color="#F2F6FF" />
+          <SolidColorBrush x:Key="DuvarSoluk" Color="#AFC0E6" />
+          <SolidColorBrush x:Key="Yuzey" Color="#13224A" />
+          <SolidColorBrush x:Key="YuzeyAlt" Color="#1E3265" />
+          <SolidColorBrush x:Key="YuzeyAltUstu" Color="#2A4280" />
+          <SolidColorBrush x:Key="Yazi" Color="#F2F6FF" />
+          <SolidColorBrush x:Key="YaziSoluk" Color="#AFC0E6" />
+          <SolidColorBrush x:Key="Vurgu" Color="#FF8C74" />
+          <SolidColorBrush x:Key="VurguUstu" Color="#FFA592" />
+          <SolidColorBrush x:Key="VurguYazi" Color="#2B0B04" />
+          <SolidColorBrush x:Key="Firuze" Color="#62DDD8" />
+          <SolidColorBrush x:Key="FiruzeYazi" Color="#06262B" />
+          <SolidColorBrush x:Key="Pasif" Color="#6A7DAE" />
+          <SolidColorBrush x:Key="Perde" Color="#CC050B1D" />
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+    </ResourceDictionary>
+  </Styles.Resources>
+
+  <Style Selector="Window">
+    <Setter Property="FontFamily" Value="{StaticResource Govde}" />
+    <Setter Property="FontSize" Value="16" />
+    <Setter Property="FontFeatures" Value="+lnum" />
+    <Setter Property="Foreground" Value="{DynamicResource Yazi}" />
+  </Style>
+  <Style Selector="TextBlock.baslik">
+    <Setter Property="FontFamily" Value="{StaticResource Baslik}" />
+    <Setter Property="FontWeight" Value="Bold" />
+  </Style>
+  <Style Selector="TextBlock.soluk">
+    <Setter Property="Foreground" Value="{DynamicResource YaziSoluk}" />
+  </Style>
+  <Style Selector="TextBlock.sayac">
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="FontFeatures" Value="+tnum,+lnum" />
+  </Style>
+  <Style Selector="Border.kart">
+    <Setter Property="Background" Value="{DynamicResource Yuzey}" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="Padding" Value="16" />
+  </Style>
+  <Style Selector="Path.simge">
+    <Setter Property="Width" Value="24" />
+    <Setter Property="Height" Value="24" />
+    <Setter Property="Stretch" Value="None" />
+    <Setter Property="StrokeThickness" Value="2" />
+    <Setter Property="StrokeLineCap" Value="Round" />
+    <Setter Property="StrokeJoin" Value="Round" />
+    <Setter Property="Stroke" Value="{Binding $self.(TextElement.Foreground)}" />
+  </Style>
+
+  <!-- Düğmeler: hepsi aynı köşe, aynı basma tepkisi; sınıf yalnız rengi ve boyu değiştirir -->
+  <Style Selector="Button">
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="16,0" />
+    <Setter Property="MinHeight" Value="48" />
+    <Setter Property="FontSize" Value="17" />
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Background" Value="{DynamicResource YuzeyAlt}" />
+    <Setter Property="Foreground" Value="{DynamicResource Yazi}" />
+    <Setter Property="RenderTransform" Value="none" />
+    <Setter Property="Transitions">
+      <Transitions><TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.09" /></Transitions>
+    </Setter>
+  </Style>
+  <Style Selector="Button:pressed"><Setter Property="RenderTransform" Value="scale(0.96)" /></Style>
+  <Style Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter, Button:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource YuzeyAltUstu}" />
+    <Setter Property="Foreground" Value="{DynamicResource Yazi}" />
+  </Style>
+  <Style Selector="Button:disabled /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource YuzeyAlt}" />
+    <Setter Property="Foreground" Value="{DynamicResource Pasif}" />
+  </Style>
+
+  <Style Selector="Button.ana">
+    <Setter Property="Background" Value="{DynamicResource Vurgu}" />
+    <Setter Property="Foreground" Value="{DynamicResource VurguYazi}" />
+  </Style>
+  <Style Selector="Button.ana:pointerover /template/ ContentPresenter#PART_ContentPresenter, Button.ana:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource VurguUstu}" />
+    <Setter Property="Foreground" Value="{DynamicResource VurguYazi}" />
+  </Style>
+
+  <Style Selector="Button.sayi">
+    <Setter Property="VerticalAlignment" Value="Stretch" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="MinHeight" Value="54" />
+    <Setter Property="Margin" Value="3" />
+  </Style>
+  <Style Selector="Button.arac">
+    <Setter Property="Padding" Value="0,6" />
+    <Setter Property="MinHeight" Value="54" />
+    <Setter Property="Margin" Value="3" />
+    <Setter Property="FontSize" Value="13" />
+  </Style>
+  <!-- Not modu açık: düğme ve sayılar firuze -->
+  <Style Selector="Button.acik">
+    <Setter Property="Background" Value="{DynamicResource Firuze}" />
+    <Setter Property="Foreground" Value="{DynamicResource FiruzeYazi}" />
+  </Style>
+  <Style Selector="Button.acik:pointerover /template/ ContentPresenter#PART_ContentPresenter, Button.acik:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Firuze}" />
+    <Setter Property="Foreground" Value="{DynamicResource FiruzeYazi}" />
+  </Style>
+
+  <Style Selector="Button.seviye">
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="Margin" Value="4" />
+    <Setter Property="Background" Value="{DynamicResource Yuzey}" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="FontWeight" Value="Normal" />
+  </Style>
+
+  <Style Selector="CheckBox">
+    <Setter Property="Foreground" Value="{DynamicResource DuvarYazi}" />
+    <Setter Property="MinHeight" Value="32" />
+    <Setter Property="Margin" Value="0,6" />
+    <Setter Property="Padding" Value="8,0,0,0" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Cursor" Value="Hand" />
+  </Style>
+  <Style Selector="CheckBox /template/ ContentPresenter#PART_ContentPresenter, CheckBox:pointerover /template/ ContentPresenter#PART_ContentPresenter, CheckBox:checked /template/ ContentPresenter#PART_ContentPresenter, CheckBox:checked:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Foreground" Value="{DynamicResource DuvarYazi}" />
+  </Style>
+  <Style Selector="CheckBox:unchecked /template/ Border#NormalRectangle, CheckBox:unchecked:pointerover /template/ Border#NormalRectangle">
+    <Setter Property="BorderBrush" Value="{DynamicResource DuvarSoluk}" />
+    <Setter Property="Background" Value="Transparent" />
+  </Style>
+  <Style Selector="CheckBox:checked /template/ Border#NormalRectangle, CheckBox:checked:pointerover /template/ Border#NormalRectangle">
+    <Setter Property="BorderBrush" Value="{DynamicResource DuvarYazi}" />
+    <Setter Property="Background" Value="{DynamicResource DuvarYazi}" />
+  </Style>
+  <Style Selector="CheckBox:checked /template/ Path#CheckGlyph, CheckBox:checked:pointerover /template/ Path#CheckGlyph">
+    <Setter Property="Fill" Value="{DynamicResource DuvarZemin}" />
+  </Style>
+</Styles>

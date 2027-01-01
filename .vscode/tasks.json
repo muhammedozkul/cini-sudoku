@@ -10,7 +10,14 @@
       "group": { "kind": "build", "isDefault": true }
     },
     {
-      "label": "Sudoku'yu çalıştır",
+      "label": "Çini Sudoku'yu çalıştır",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["run", "--project", "${workspaceFolder}/CiniSudoku"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Konsol sudokuyu çalıştır",
       "type": "process",
       "command": "dotnet",
       "args": ["run", "--project", "${workspaceFolder}/Sudoku"],

@@ -2,7 +2,16 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Sudoku",
+      "name": "Çini Sudoku (pencere)",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build",
+      "program": "${workspaceFolder}/CiniSudoku/bin/Debug/net10.0/CiniSudoku.dll",
+      "cwd": "${workspaceFolder}/CiniSudoku",
+      "stopAtEntry": false
+    },
+    {
+      "name": "Sudoku (konsol)",
       "type": "coreclr",
       "request": "launch",
       "preLaunchTask": "build",

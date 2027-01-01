@@ -1,0 +1,13 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:g="using:CiniSudoku.Gorunum"
+        xmlns:e="using:CiniSudoku.Ekranlar"
+        x:Class="CiniSudoku.AnaPencere"
+        Title="Çini Sudoku" Width="1120" Height="760" MinWidth="420" MinHeight="700"
+        WindowStartupLocation="CenterScreen">
+  <Panel>
+    <g:Duvar Zemin="{DynamicResource DuvarZemin}" Cizgi="{DynamicResource DuvarCizgi}" />
+    <e:MenuEkrani x:Name="Menu" />
+    <e:OyunEkrani x:Name="Oyun" IsVisible="False" />
+  </Panel>
+</Window>

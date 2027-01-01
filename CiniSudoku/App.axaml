@@ -1,0 +1,12 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="CiniSudoku.App" Name="Çini Sudoku">
+  <!-- Boş menü: macOS'ta hazır "About Avalonia" satırı çıkmasın -->
+  <NativeMenu.Menu>
+    <NativeMenu />
+  </NativeMenu.Menu>
+  <Application.Styles>
+    <FluentTheme />
+    <StyleInclude Source="avares://CiniSudoku/Stiller.axaml" />
+  </Application.Styles>
+</Application>

@@ -1,0 +1,60 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:g="using:CiniSudoku.Gorunum"
+             x:Class="CiniSudoku.Ekranlar.MenuEkrani">
+  <Panel>
+    <Grid x:Name="Duzen" ColumnDefinitions="*,460" Margin="32">
+      <g:PanoGorunum x:Name="Pano" Margin="0,0,40,0" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="680" MaxHeight="680" />
+
+      <ScrollViewer x:Name="Sag" Grid.Column="1" VerticalScrollBarVisibility="Auto">
+        <StackPanel VerticalAlignment="Center" Spacing="12">
+          <TextBlock Classes="baslik" Text="Çini Sudoku" FontSize="60" Foreground="{DynamicResource DuvarYazi}" Margin="4,0" />
+          <TextBlock Text="Her kutuyu çözdüğünde bir çini açılır. Dokuzu bitince pano senindir."
+                     FontSize="18" TextWrapping="Wrap" Foreground="{DynamicResource DuvarSoluk}" Margin="4,0,4,8" />
+
+          <Button x:Name="Devam" Classes="ana" MinHeight="60" Margin="4,0">
+            <StackPanel Orientation="Horizontal" Spacing="12">
+              <Path Classes="simge" Data="{StaticResource SimgeOynat}" />
+              <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="Kaldığın yerden devam et" />
+                <TextBlock x:Name="DevamAyrinti" FontSize="14" FontWeight="Medium" />
+              </StackPanel>
+            </StackPanel>
+          </Button>
+
+          <UniformGrid x:Name="Seviyeler" Columns="2" />
+
+          <Button x:Name="Gunluk" Classes="seviye">
+            <Grid ColumnDefinitions="Auto,*,Auto" Margin="8">
+              <g:KaroGorunum x:Name="GunlukKaro" Width="60" Height="60" />
+              <StackPanel Grid.Column="1" Margin="12,0" VerticalAlignment="Center">
+                <TextBlock Classes="baslik" Text="Günün panosu" FontSize="20" />
+                <TextBlock x:Name="GunlukAyrinti" Classes="soluk" FontSize="15" TextWrapping="Wrap" />
+              </StackPanel>
+              <TextBlock x:Name="GunlukSayi" Grid.Column="2" Classes="soluk" FontSize="15" VerticalAlignment="Center" Margin="12,0,0,0" />
+            </Grid>
+          </Button>
+
+          <UniformGrid Columns="2" Margin="4,0">
+            <CheckBox x:Name="HataKutu" Content="3 hata hakkı" />
+            <CheckBox x:Name="NotKutu" Content="Notları otomatik sil" />
+            <CheckBox x:Name="AnimasyonKutu" Content="Animasyon" />
+            <CheckBox x:Name="KoyuKutu" Content="Koyu tema" />
+          </UniformGrid>
+        </StackPanel>
+      </ScrollViewer>
+    </Grid>
+
+    <!-- Yarım oyun varken yeni oyuna başlama onayı -->
+    <Border x:Name="Onay" IsVisible="False" Background="{DynamicResource Perde}">
+      <Border Classes="kart" Padding="24" Width="360" HorizontalAlignment="Center" VerticalAlignment="Center">
+        <StackPanel Spacing="12">
+          <TextBlock Classes="baslik" Text="Yarım pano silinsin mi?" FontSize="24" />
+          <TextBlock x:Name="OnayMetin" Classes="soluk" TextWrapping="Wrap" Margin="0,0,0,8" />
+          <Button x:Name="OnayEvet" Classes="ana" Content="Sil ve yeni panoya başla" />
+          <Button x:Name="OnayHayir" Content="Vazgeç" />
+        </StackPanel>
+      </Border>
+    </Border>
+  </Panel>
+</UserControl>

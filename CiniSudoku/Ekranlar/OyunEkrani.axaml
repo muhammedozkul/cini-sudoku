@@ -1,0 +1,62 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:g="using:CiniSudoku.Gorunum"
+             x:Class="CiniSudoku.Ekranlar.OyunEkrani">
+  <!-- Yerleşim (yan yana / alt alta) OyunEkrani.axaml.cs içindeki Yerlestir'de kurulur -->
+  <Grid x:Name="Duzen">
+    <Grid x:Name="Ust" ColumnDefinitions="Auto,*,Auto">
+      <Button x:Name="MenuDugme" Classes="arac" Width="54" Margin="0" Focusable="False" ToolTip.Tip="Menü (Esc)" AutomationProperties.Name="Menü">
+        <Path Classes="simge" Data="{StaticResource SimgeEv}" />
+      </Button>
+      <StackPanel Grid.Column="1" Margin="14,0" VerticalAlignment="Center">
+        <TextBlock x:Name="SeviyeYazi" Classes="baslik" FontSize="24" Foreground="{DynamicResource DuvarYazi}" />
+        <StackPanel Orientation="Horizontal" Spacing="12">
+          <TextBlock x:Name="SureYazi" Classes="sayac" FontSize="18" Foreground="{DynamicResource DuvarSoluk}" />
+          <TextBlock x:Name="HataYazi" Classes="sayac" FontSize="18" Foreground="{DynamicResource DuvarSoluk}" />
+        </StackPanel>
+      </StackPanel>
+      <Button x:Name="DurdurDugme" Grid.Column="2" Classes="arac" Width="54" Margin="0" Focusable="False" ToolTip.Tip="Duraklat (P)" AutomationProperties.Name="Duraklat">
+        <Path x:Name="DurdurSimge" Classes="simge" Data="{StaticResource SimgeDurdur}" />
+      </Button>
+    </Grid>
+
+    <Panel x:Name="TahtaYeri">
+      <g:Tahta x:Name="Tahta" HorizontalAlignment="Center" VerticalAlignment="Center" />
+      <StackPanel x:Name="DuraklatPerde" IsVisible="False" HorizontalAlignment="Center" VerticalAlignment="Center">
+        <Border Classes="kart" Padding="28,20">
+          <StackPanel Spacing="12">
+            <TextBlock x:Name="PerdeBaslik" Classes="baslik" FontSize="26" HorizontalAlignment="Center" />
+            <Button x:Name="SurdurDugme" Classes="ana" Content="Devam et" Focusable="False" MinWidth="180" />
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </Panel>
+
+    <Panel x:Name="Yan">
+      <Grid x:Name="Kumanda" RowDefinitions="*,Auto,Auto" RowSpacing="12">
+        <Border x:Name="MesajKart" Classes="kart">
+          <Grid x:Name="MesajIc">
+            <TextBlock x:Name="MesajBaslik" Classes="baslik" FontSize="20" TextWrapping="Wrap" />
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Margin="0,4,0,0">
+              <TextBlock x:Name="Mesaj" Classes="soluk" TextWrapping="Wrap" LineHeight="21" Padding="0,0,8,0" />
+            </ScrollViewer>
+            <Button x:Name="YerlestirDugme" Classes="ana" IsVisible="False" Focusable="False" MinHeight="44" VerticalAlignment="Center" />
+          </Grid>
+        </Border>
+        <UniformGrid x:Name="Araclar" Grid.Row="1" Columns="3" Margin="-3,0" />
+        <UniformGrid x:Name="Sayilar" Grid.Row="2" Columns="3" Margin="-3,0" />
+      </Grid>
+
+      <!-- Oyun bitince kumandanın yerini alır; pano görünür kalır -->
+      <Border x:Name="SonKart" Classes="kart" Padding="24" IsVisible="False" VerticalAlignment="Center">
+        <StackPanel Spacing="12">
+          <TextBlock x:Name="SonBaslik" Classes="baslik" FontSize="30" TextWrapping="Wrap" />
+          <TextBlock x:Name="SonMetin" Classes="soluk" FontSize="17" TextWrapping="Wrap" Margin="0,0,0,8" />
+          <Button x:Name="IkinciSans" Classes="ana" Content="Rekorsuz devam et" />
+          <Button x:Name="YeniDugme" Content="Yeni pano" />
+          <Button x:Name="SonMenu" Content="Menüye dön" />
+        </StackPanel>
+      </Border>
+    </Panel>
+  </Grid>
+</UserControl>
