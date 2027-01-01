@@ -1,0 +1,15 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Sudoku",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build",
+      "program": "${workspaceFolder}/Sudoku/bin/Debug/net10.0/Sudoku.dll",
+      "cwd": "${workspaceFolder}/Sudoku",
+      "console": "integratedTerminal",
+      "stopAtEntry": false
+    }
+  ]
+}
