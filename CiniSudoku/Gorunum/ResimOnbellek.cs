@@ -21,7 +21,8 @@ public class ResimOnbellek
             using DrawingContext c = r.CreateDrawingContext();
             cizim(c);
         }
-        ctx.DrawImage(r, new Rect(r.Size), new Rect(alan.Position, r.Size));
+        // Kaynak dikdörtgen piksel cinsindendir; hedef, ekran ölçeğinden bağımsız birimdedir
+        ctx.DrawImage(r, new Rect(0, 0, r.PixelSize.Width, r.PixelSize.Height), new Rect(alan.Position, r.Size));
     }
 
     void Bosalt()

@@ -244,6 +244,57 @@ public class EkranTestleri : IDisposable
         w.Close();
     });
 
+    // Ekrandaki bir noktanın rengi; yer, kontrolün kendi koordinatında
+    static void RenkOl(Avalonia.Media.Imaging.WriteableBitmap resim, AnaPencere w, Control c, double olcek, string ad, Point yer, string beklenen)
+    {
+        Point p = c.TranslatePoint(yer, w)!.Value * olcek;
+        using var kilit = resim.Lock();
+        var b = new byte[4];
+        System.Runtime.InteropServices.Marshal.Copy(kilit.Address + (int)p.Y * kilit.RowBytes + (int)p.X * 4, b, 0, 4);
+        bool bgra = kilit.Format == Avalonia.Platform.PixelFormat.Bgra8888;
+        var renk = Avalonia.Media.Color.FromRgb(bgra ? b[2] : b[0], b[1], bgra ? b[0] : b[2]);
+        var x = Avalonia.Media.Color.Parse(beklenen);
+        Assert.True(Math.Abs(renk.R - x.R) + Math.Abs(renk.G - x.G) + Math.Abs(renk.B - x.B) < 30, $"ölçek {olcek}, {ad}: {renk}, beklenen {x}");
+    }
+
+    // Açılış animasyonu pencereye bağlanmadan istenince boşa düşüyor, pano yarım kalıyordu
+    [Fact]
+    public Task Menu_panosu_acilista_tamamlanir() => Goruntu.Calistir(async () =>
+    {
+        AnaPencere w = Ac(animasyon: true);
+        for (int i = 0; i < 14; i++) { await Task.Delay(100); AvaloniaHeadlessPlatform.ForceRenderTimerTick(); }
+        var pano = Bul<PanoGorunum>(w, "Pano");
+        double boy = pano.Bounds.Width, k = Cerceve.Kalinlik(boy);
+        using var resim = w.CaptureRenderedFrame()!;
+        RenkOl(resim, w, pano, 1, "sol üst köşe karosu", new Point(k + 6, k + 6), "#DB4630");
+        RenkOl(resim, w, pano, 1, "sağ alt köşe karosu", new Point(boy - k - 6, boy - k - 6), "#DB4630");
+        w.Close();
+    });
+
+    // Retina ekranda (ölçek 2) önbellekteki çizimler büyüyüp kırpılıyordu: aynı noktalar her ölçekte aynı renkte olmalı
+    [Theory]
+    [InlineData(1.0)]
+    [InlineData(1.5)]
+    [InlineData(2.0)]
+    public Task Cini_ve_bordur_her_ekran_olceginde_yerinde(double olcek) => Goruntu.Calistir(async () =>
+    {
+        AnaPencere w = Ac();
+        w.SetRenderScaling(olcek);
+        Oyun o = await Baslat(w, 0);
+        foreach (int h in Boslar(o)) Yaz(w, h, o.Bulmaca.Cozum[h]);
+        Assert.True(o.Bitti);
+
+        Tahta t = TahtaAl(w);
+        double boy = t.Bounds.Width, kose = Cerceve.Kalinlik(boy) / 2;
+        using var resim = w.CaptureRenderedFrame()!;
+        Assert.Equal((int)(1120 * olcek), resim.PixelSize.Width);
+        RenkOl(resim, w, t, olcek, "sol üst köşe çiçeği", new Point(kose, kose), "#E2553E");
+        RenkOl(resim, w, t, olcek, "sağ alt köşe çiçeği", new Point(boy - kose, boy - kose), "#E2553E");
+        RenkOl(resim, w, t, olcek, "şemsenin gözü", new Point(boy / 2, boy / 2), "#FBFDFD");
+        RenkOl(resim, w, t, olcek, "üst lalenin yaprağı", t.HucreMerkezi(4), "#DB4630");
+        w.Close();
+    });
+
     // Görünür hiçbir kontrol pencerenin dışına taşmamalı
     [Theory]
     [InlineData(420, 700)]

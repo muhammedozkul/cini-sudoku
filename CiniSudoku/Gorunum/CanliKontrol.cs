@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Threading;
 
@@ -25,6 +26,13 @@ public abstract class CanliKontrol : Control
         if (!Animasyon) { InvalidateVisual(); return; } // tek kare yeter
         bitis = Math.Max(bitis, Simdi + sure + 0.05);
         KareIste();
+    }
+
+    // Pencereye bağlanmadan istenen animasyon boşa düşmesin, bağlanınca başlasın
+    protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        base.OnAttachedToVisualTree(e);
+        if (Simdi < bitis) KareIste();
     }
 
     void KareIste()
